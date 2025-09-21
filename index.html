@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced QR Generator Pro</title>
+    <script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <div class="header-icon">
+                    <i data-lucide="qr-code" style="width: 2rem; height: 2rem; color: var(--primary);"></i>
+                </div>
+                <h1 class="header-title">Advanced QR Generator</h1>
+                <div class="pro-badge">
+                    <i data-lucide="sparkles" style="width: 0.75rem; height: 0.75rem;"></i>
+                    Pro
+                </div>
+            </div>
+            <p class="header-description">
+                Create stunning, customizable QR codes with advanced styling options, center images, and professional themes.
+            </p>
+        </div>
+
+        <div class="main-grid">
+            <!-- QR Code Preview -->
+            <div class="preview-card">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <i data-lucide="zap" style="width: 1.25rem; height: 1.25rem; color: var(--primary);"></i>
+                            Live Preview
+                        </div>
+                        <div class="card-description">Your QR code updates in real-time</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="qr-preview" id="qrPreview">
+                            <div class="loading-overlay hidden" id="loadingOverlay">
+                                <i data-lucide="refresh-cw" class="spinner" style="width: 2rem; height: 2rem; color: var(--primary);"></i>
+                            </div>
+                            <div id="qrCode"></div>
+                        </div>
+
+                        <!-- Center Image Preview -->
+                        <div class="center-image-preview hidden" id="centerImagePreview">
+                            <div class="center-image-thumb">
+                                <img id="centerImageThumb" src="/placeholder.svg" alt="Center">
+                            </div>
+                            <div>
+                                <p style="font-weight: 500; font-size: 0.875rem;">Center Image</p>
+                                <p style="font-size: 0.75rem; color: var(--muted-foreground);">Embedded in QR code</p>
+                            </div>
+                        </div>
+
+                        <!-- Download Section -->
+                        <div class="separator"></div>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <select class="form-input" id="exportFormat" style="flex: 1;">
+                                <option value="png">PNG</option>
+                                <option value="svg">SVG</option>
+                                <option value="jpeg">JPEG</option>
+                            </select>
+                            <button class="button button-primary" id="downloadBtn">
+                                <i data-lucide="download" style="width: 1rem; height: 1rem;"></i>
+                                Download
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div>
+                <div class="tabs">
+                    <div class="tabs-list">
+                        <button class="tab-trigger active" data-tab="content">Content</button>
+                        <button class="tab-trigger" data-tab="design">Design</button>
+                        <button class="tab-trigger" data-tab="advanced">Advanced</button>
+                        <button class="tab-trigger" data-tab="export">Export</button>
+                    </div>
+                </div>
+
+                <!-- Content Tab -->
+                <div class="tab-content active" id="content">
+                    <div class="card" style="margin-bottom: 1.5rem;">
+                        <div class="card-header">
+                            <div class="card-title">QR Code Content</div>
+                            <div class="card-description">Enter the URL or text you want to encode</div>
+                        </div>
+                        <div class="card-content">
+                            <div class="form-group">
+                                <label class="form-label" for="dataInput">URL or Text</label>
+                                <input class="form-input mono" id="dataInput" type="text" value="https://github.com/salim-ak09" placeholder="https://example.com">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <i data-lucide="upload" style="width: 1.25rem; height: 1.25rem;"></i>
+                                Center Image
+                            </div>
+                            <div class="card-description">Add a logo or image to the center of your QR code</div>
+                        </div>
+                        <div class="card-content">
+                            <div class="form-group">
+                                <label class="form-label" for="centerImageUrl">Image URL</label>
+                                <input class="form-input" id="centerImageUrl" type="text" placeholder="https://example.com/logo.png">
+                            </div>
+                            <div style="text-align: center; color: var(--muted-foreground); margin: 1rem 0;">or</div>
+                            <div class="form-group">
+                                <label class="form-label" for="centerImageFile">Upload File</label>
+                                <input class="form-input" id="centerImageFile" type="file" accept="image/*">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Design Tab -->
+                <div class="tab-content" id="design">
+                    <div class="card" style="margin-bottom: 1.5rem;">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <i data-lucide="palette" style="width: 1.25rem; height: 1.25rem;"></i>
+                                Theme & Colors
+                            </div>
+                            <div class="card-description">Choose from preset themes or customize colors</div>
+                        </div>
+                        <div class="card-content">
+                            <div class="theme-grid" id="themeGrid">
+                                <!-- Themes will be populated by JavaScript -->
+                            </div>
+
+                            <div class="grid-2">
+                                <div class="form-group">
+                                    <label class="form-label" for="dotColor">Dot Color</label>
+                                    <div class="color-input-group">
+                                        <input class="color-picker" id="dotColorPicker" type="color" value="#0891b2">
+                                        <input class="form-input mono" id="dotColor" type="text" value="#0891b2">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="bgColor">Background</label>
+                                    <div class="color-input-group">
+                                        <input class="color-picker" id="bgColorPicker" type="color" value="#ffffff">
+                                        <input class="form-input mono" id="bgColor" type="text" value="#ffffff">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Dot Styles</div>
+                            <div class="card-description">Customize the appearance of QR code elements</div>
+                        </div>
+                        <div class="card-content">
+                            <div class="form-group">
+                                <label class="form-label">Dot Style</label>
+                                <div class="style-grid" id="dotStyleGrid">
+                                    <!-- Dot styles will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advanced Tab -->
+                <div class="tab-content" id="advanced">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <i data-lucide="settings" style="width: 1.25rem; height: 1.25rem;"></i>
+                                Advanced Settings
+                            </div>
+                            <div class="card-description">Fine-tune your QR code parameters</div>
+                        </div>
+                        <div class="card-content">
+                            <div class="grid-2">
+                                <div class="form-group">
+                                    <label class="form-label" for="sizeSelect">Size (px)</label>
+                                    <select class="form-input" id="sizeSelect">
+                                        <option value="200">200px</option>
+                                        <option value="300">300px</option>
+                                        <option value="400" selected>400px</option>
+                                        <option value="500">500px</option>
+                                        <option value="600">600px</option>
+                                        <option value="800">800px</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="errorCorrection">Error Correction</label>
+                                    <select class="form-input" id="errorCorrection">
+                                        <option value="L">Low (7%)</option>
+                                        <option value="M">Medium (15%)</option>
+                                        <option value="Q">Quartile (25%)</option>
+                                        <option value="H" selected>High (30%)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid-3">
+                                <div class="form-group">
+                                    <label class="form-label" for="margin">Margin</label>
+                                    <input class="form-input" id="margin" type="number" min="0" max="20" value="2">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="imageSize">Image Size</label>
+                                    <input class="form-input" id="imageSize" type="number" min="0.1" max="0.5" step="0.01" value="0.22">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="imageMargin">Image Margin</label>
+                                    <input class="form-input" id="imageMargin" type="number" min="0" max="20" value="10">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Export Tab -->
+                <div class="tab-content" id="export">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Export Options</div>
+                            <div class="card-description">Download your QR code in various formats</div>
+                        </div>
+                        <div class="card-content">
+                            <div class="format-grid" id="formatGrid">
+                                <div class="format-button active" data-format="png">
+                                    <span style="font-family: monospace; font-size: 1.125rem; font-weight: 600;">PNG</span>
+                                    <span style="font-size: 0.75rem; color: var(--muted-foreground);">Best for web</span>
+                                </div>
+                                <div class="format-button" data-format="svg">
+                                    <span style="font-family: monospace; font-size: 1.125rem; font-weight: 600;">SVG</span>
+                                    <span style="font-size: 0.75rem; color: var(--muted-foreground);">Vector format</span>
+                                </div>
+                                <div class="format-button" data-format="jpeg">
+                                    <span style="font-family: monospace; font-size: 1.125rem; font-weight: 600;">JPEG</span>
+                                    <span style="font-size: 0.75rem; color: var(--muted-foreground);">Compressed</span>
+                                </div>
+                            </div>
+
+                            <div style="display: flex; gap: 0.75rem; margin-top: 1.5rem;">
+                                <button class="button button-primary" id="downloadBtnMain" style="flex: 1;">
+                                    <i data-lucide="download" style="width: 1rem; height: 1rem;"></i>
+                                    Download QR Code
+                                </button>
+                                <button class="button button-outline" id="resetBtn">
+                                    <i data-lucide="refresh-cw" style="width: 1rem; height: 1rem;"></i>
+                                    Reset
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Powered by qr-code-styling • Enhanced for professional use • Cross-browser compatible</p>
+        </div>
+    </div>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
